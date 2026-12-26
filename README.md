@@ -471,7 +471,7 @@ are removed afterwards.
 .\scripts\run_tests_capped.ps1
 ```
 
-Current result: `157 passed`.
+Current result: `166 passed`.
 
 If an antivirus on your machine intercepts HTTPS (pip in the image fails with
 `CERTIFICATE_VERIFY_FAILED`), run `.\scripts\export_local_ca.ps1` once. It exports

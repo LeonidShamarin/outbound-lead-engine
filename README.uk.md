@@ -456,7 +456,7 @@ Docker-мережі і видаляються після прогону.
 .\scripts\run_tests_capped.ps1
 ```
 
-Поточний результат: `157 passed`.
+Поточний результат: `166 passed`.
 
 Якщо антивірус на вашій машині перехоплює HTTPS (pip в образі падає з
 `CERTIFICATE_VERIFY_FAILED`), один раз запустіть `.\scripts\export_local_ca.ps1`. Він
