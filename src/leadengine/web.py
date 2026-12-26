@@ -44,6 +44,12 @@ PUBLIC_URL = os.environ.get("PUBLIC_URL", "https://outbound-lead-engine.vercel.a
 OG_IMAGE = Path(__file__).resolve().parents[2] / "static" / "og.png"
 
 
+@app.get("/favicon.ico")
+@app.get("/favicon.svg")
+def favicon() -> FileResponse:
+    return FileResponse(OG_IMAGE.with_name("favicon.svg"), media_type="image/svg+xml")
+
+
 @app.get("/og.png")
 def og_image() -> FileResponse:
     return FileResponse(OG_IMAGE, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
@@ -183,6 +189,7 @@ def dashboard() -> HTMLResponse:
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Outbound Lead Engine</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Outbound lead pipeline on synthetic data: enrichment cascade, LLM emails, signed webhooks, kill switch.">
 <meta property="og:type" content="website"><meta property="og:title" content="Outbound Lead Engine">
 <meta property="og:description" content="Enrichment cascade, LLM-written emails, signed webhooks and a kill switch, on synthetic data, with measured numbers.">
